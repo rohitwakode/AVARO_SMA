@@ -131,7 +131,7 @@ public class UserService {
         }
         userRepo.save(user2);
         userRepo.save(me);
-        return mapToProfile(me);
+        return mapToProfile(user2);
     }
 
     //helper_Method
