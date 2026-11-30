@@ -10,6 +10,7 @@ import com.Lucifer.SocialMediaApp.repo.ReelRepo;
 import com.Lucifer.SocialMediaApp.repo.UserRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -34,7 +35,7 @@ public class ReelService {
 
     //get all reels
     public List<ReelRes> findAll(){
-        return repo.findAll()
+        return repo.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
                 .stream()
                 .map(this::mapToRes)
                 .toList();

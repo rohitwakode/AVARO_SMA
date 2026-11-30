@@ -13,6 +13,7 @@ import com.Lucifer.SocialMediaApp.repo.PostRepo;
 import com.Lucifer.SocialMediaApp.repo.UserRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,7 @@ public class PostService {
 
     //getAllPosts
     public List<PostRes> getAllPosts() {
-        return postRepo.findAll()
+        return postRepo.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
                 .stream()
                 .map(this::mapToRes)
                 .toList();
