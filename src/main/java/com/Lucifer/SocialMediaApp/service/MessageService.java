@@ -1,5 +1,6 @@
 package com.Lucifer.SocialMediaApp.service;
 
+import com.Lucifer.SocialMediaApp.dto.ChatWsRequest;
 import com.Lucifer.SocialMediaApp.dto.MessReq;
 import com.Lucifer.SocialMediaApp.dto.MessRes;
 import com.Lucifer.SocialMediaApp.dto.UserRes;
@@ -93,6 +94,47 @@ public class MessageService {
                 .stream()
                 .map(this::mapToRes)
                 .toList();
+    }
+
+    @Transactional
+    public MessRes createTextMessage(
+            Authentication auth,
+            ChatWsRequest request
+    ) {
+        if (request.message() == null ||
+                request.message().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Message cannot be empty"
+            );
+        }
+
+        return createMessage(
+                auth,
+                new MessReq(
+                        request.chat_id(),
+                        request.message(),
+                        null
+                )
+        );
+    }
+    @Transactional
+    public boolean isChatMember(String email, Integer chatId) {
+
+        User user = userRepo.findByEmail(email);
+
+        if (user == null) {
+            return false;
+        }
+
+        Chat chat = chatRepo.findById(chatId).orElse(null);
+
+        if (chat == null) {
+            return false;
+        }
+
+        return chat.getUsers()
+                .stream()
+                .anyMatch(u -> u.getId().equals(user.getId()));
     }
 
     private MessRes mapToRes(Message message) {
