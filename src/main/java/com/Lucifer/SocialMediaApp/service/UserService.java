@@ -26,6 +26,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final CloudinaryService cloudinaryService;
     private final MessageRepo messageRepo;
+    private final ChatRepo chatRepo;
 
     // get All users
     public List<UserRes> findAll() {
@@ -104,6 +105,7 @@ public class UserService {
     public void deleteUserAccount(Authentication auth) {
         Integer id= userRepo.findByEmail(auth.getName()).getId();
         messageRepo.deleteMessagesByUserId(id);
+        chatRepo.deleteUserFromChats(id);
         userRepo.deleteById(id);
     }
 

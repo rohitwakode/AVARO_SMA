@@ -14,6 +14,12 @@ import java.util.List;
 public interface ChatRepo extends JpaRepository<Chat, Integer> {
 
 
+    @Modifying
+    @Query(value = """
+    DELETE FROM chat_users
+    WHERE user_id = :userId
+    """, nativeQuery = true)
+    void deleteUserFromChats(@Param("userId") Integer userId);
 
     @Query("""
         SELECT c FROM Chat c
