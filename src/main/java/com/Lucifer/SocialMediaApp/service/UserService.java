@@ -12,6 +12,8 @@ import com.Lucifer.SocialMediaApp.repo.MessageRepo;
 import com.Lucifer.SocialMediaApp.repo.UserRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -29,6 +31,7 @@ public class UserService {
     private final ChatRepo chatRepo;
 
     // get All users
+
     public List<UserRes> findAll() {
         return userRepo.findAll()
                 .stream()
@@ -47,19 +50,17 @@ public class UserService {
     public ProfileResDto getProfile(Authentication auth) {
         int id= userRepo.findByEmail(auth.getName()).getId();
         User user = userRepo.findById(id)
+
                 .orElseThrow(()->new UserNotFound("User not found"));
         return mapToProfile(user);
     }
 
     // create user
     public ProfileResDto createUser(UserReq userReq) {
-
         User user = userRepo.findByEmail(userReq.email());
         if (user != null) {
             throw  new EmailAlreadyExist("Email already exist");
         }
-
-
         User newUser = new User();
         newUser.setName(userReq.name());
         newUser.setEmail(userReq.email());

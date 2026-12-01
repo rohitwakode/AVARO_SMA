@@ -15,6 +15,8 @@ import com.Lucifer.SocialMediaApp.repo.ChatRepo;
 import com.Lucifer.SocialMediaApp.repo.UserRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
