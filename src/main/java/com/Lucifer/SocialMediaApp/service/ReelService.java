@@ -39,7 +39,7 @@ public class ReelService {
 
     // get all reels
     public List<ReelRes> findAll() {
-        return repo.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
+        return repo.findAll(Sort.by("createdAt").descending())
                 .stream()
                 .map(this::mapToRes)
                 .toList();

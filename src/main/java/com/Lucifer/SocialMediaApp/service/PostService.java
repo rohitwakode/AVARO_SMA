@@ -31,7 +31,7 @@ public class PostService {
 
     //getAllPosts
     public List<PostRes> getAllPosts() {
-        return postRepo.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
+        return postRepo.findAll(Sort.by("createdAt").descending())
                 .stream()
                 .map(this::mapToRes)
                 .toList();
