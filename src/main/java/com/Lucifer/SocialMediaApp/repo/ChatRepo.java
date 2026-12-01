@@ -3,6 +3,7 @@ package com.Lucifer.SocialMediaApp.repo;
 
 import com.Lucifer.SocialMediaApp.model.Chat;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -11,6 +12,8 @@ import java.util.List;
 
 @Repository
 public interface ChatRepo extends JpaRepository<Chat, Integer> {
+
+
 
     @Query("""
         SELECT c FROM Chat c

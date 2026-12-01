@@ -7,6 +7,8 @@ import com.Lucifer.SocialMediaApp.exception.EmailAlreadyExist;
 import com.Lucifer.SocialMediaApp.exception.UserNotFound;
 import com.Lucifer.SocialMediaApp.model.Enum.Roles;
 import com.Lucifer.SocialMediaApp.model.User;
+import com.Lucifer.SocialMediaApp.repo.ChatRepo;
+import com.Lucifer.SocialMediaApp.repo.MessageRepo;
 import com.Lucifer.SocialMediaApp.repo.UserRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,7 @@ public class UserService {
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
     private final CloudinaryService cloudinaryService;
+    private final MessageRepo messageRepo;
 
     // get All users
     public List<UserRes> findAll() {
@@ -97,10 +100,10 @@ public class UserService {
 
 
     //delet_my_account
+    @Transactional
     public void deleteUserAccount(Authentication auth) {
-        int id= userRepo.findByEmail(auth.getName()).getId();
-        userRepo.findById(id)
-                .orElseThrow(()->new UserNotFound("User not found"));
+        Integer id= userRepo.findByEmail(auth.getName()).getId();
+        messageRepo.deleteMessagesByUserId(id);
         userRepo.deleteById(id);
     }
 
